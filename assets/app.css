@@ -49,9 +49,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 /* 모바일: 세로 스택 */
 @media (max-width:760px){
-  .app{flex-direction:column-reverse}
-  .map{height:68vh}
-  .panel{flex:1 1 auto;height:auto;border-left:0;border-top:1px solid var(--border)}
+  html,body{height:auto}
+  .app{flex-direction:column-reverse;height:auto;min-height:100vh}
+  .map{height:68vh;flex:0 0 auto}
+  .panel{flex:0 0 auto;height:auto;border-left:0;border-top:1px solid var(--border)}
   .region-list{max-height:150px}
 }
 
