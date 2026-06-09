@@ -50,8 +50,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 /* 모바일: 세로 스택 */
 @media (max-width:760px){
   .app{flex-direction:column-reverse}
-  .map{height:55vh}
+  .map{height:68vh}
   .panel{flex:1 1 auto;height:auto;border-left:0;border-top:1px solid var(--border)}
+  .region-list{max-height:150px}
 }
 
 /* 규제 옵션 + 포함지역 목록/검색 */
@@ -59,7 +60,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .hint-inline{font-weight:400;color:var(--muted);font-size:.72rem}
 .results{margin-bottom:16px}
 #regionSearch{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:.88rem;margin:6px 0}
-.region-list{max-height:40vh;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:4px;background:#fafbfc}
+.region-list{max-height:172px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:4px;background:#fafbfc}
 .rl-head{font-size:.74rem;color:var(--muted);padding:5px 6px;font-weight:700}
 .rl-empty{font-size:.8rem;color:var(--muted);padding:12px 6px;text-align:center}
 .rl-grp{margin:1px 0}
