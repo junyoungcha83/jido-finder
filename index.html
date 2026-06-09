@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>지도찾기</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="assets/app.css?v=2" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0f172a" />
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="지도찾기" />
+</head>
+<body>
+<div class="app">
+  <!-- 좌: 지도 -->
+  <div id="map" class="map"></div>
+
+  <!-- 우: 옵션 패널 -->
+  <aside class="panel" id="panel">
+    <h1 class="brand">지도찾기 <span class="sub">drive-time</span></h1>
+
+    <label class="field">
+      <span class="lbl">중심지역</span>
+      <select id="centerSel"></select>
+    </label>
+
+    <label class="field">
+      <span class="lbl">차로 소요시간 <b id="minVal">40</b>분 이내</span>
+      <input id="minRange" type="range" min="10" max="120" step="10" value="40" />
+      <span class="hint">10분 ~ 2시간 (10분 단위)</span>
+    </label>
+
+    <fieldset class="field">
+      <span class="lbl">출발시간</span>
+      <div class="seg" id="scnSeg">
+        <button data-scn="wd6">평일 새벽6시</button>
+        <button data-scn="we6" class="on">주말 새벽6시</button>
+        <button data-scn="we14">주말 오후2시</button>
+        <button data-scn="wd14">평일 오후2시</button>
+      </div>
+      <span class="hint" id="scnHint">새벽 = 정체 없음(free-flow) · 오후2시 = 혼잡 보정</span>
+    </fieldset>
+
+    <label class="field">
+      <span class="lbl">색 기준 단위</span>
+      <select id="unitSel">
+        <option value="sido">시·도</option>
+        <option value="sgg" selected>시·군·구</option>
+        <option value="dong">읍·면·동</option>
+      </select>
+    </label>
+
+    <div class="readout" id="readout"></div>
+
+    <div class="legend">
+      <span class="lbl">범례 (선택 시간 대비)</span>
+      <div class="bar"><i style="background:hsl(120,65%,50%)"></i><i style="background:hsl(95,65%,50%)"></i><i style="background:hsl(70,65%,50%)"></i><i style="background:hsl(50,65%,50%)"></i></div>
+      <div class="bar-lbl"><span>가까움</span><span>임계값</span></div>
+      <div class="leg-row"><i class="sw" style="background:#1565c0"></i> 중심지역</div>
+      <div class="leg-row"><i class="sw" style="background:#e8eaed"></i> 시간 초과</div>
+      <div class="leg-row"><i class="sw reg"></i> 규제지역(2026) 표시</div>
+      <label class="chk"><input type="checkbox" id="regChk" checked /> 규제지역 빗금 표시</label>
+    </div>
+    <p class="foot">free-flow(OSRM) 기준 · 오후2시는 보정계수 적용 · 실제 ±오차 있음</p>
+  </aside>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/app.js?v=2"></script>
+<script>
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  }
+</script>
+</body>
+</html>
