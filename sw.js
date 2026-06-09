@@ -1,5 +1,5 @@
 // 지도찾기 오프라인 캐시 — 앱 셸 + 데이터. 네트워크 우선, 실패 시 캐시.
-const CACHE='jido-finder-v1';
+const CACHE='jido-finder-v2';
 const ASSETS=['./','./index.html','./assets/app.css','./assets/app.js','./manifest.webmanifest','./assets/icon.svg',
   './data/sgg_matrix.json','./data/sgg.geojson'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).catch(()=>{}));self.skipWaiting();});

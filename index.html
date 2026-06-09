@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>지도찾기</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="assets/app.css?v=2" />
+<link rel="stylesheet" href="assets/app.css?v=3" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0f172a" />
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
@@ -54,20 +54,28 @@
 
     <div class="readout" id="readout"></div>
 
+    <label class="chk reg-opt"><input type="checkbox" id="regChk" checked /> 규제지역(2026) 제외</label>
+
+    <!-- 포함 지역 목록 / 검색 -->
+    <div class="results">
+      <span class="lbl">포함 지역 <span class="hint-inline">— 검색해 포함 여부 확인</span></span>
+      <input id="regionSearch" type="search" placeholder="시군구·동 이름 검색…" autocomplete="off" />
+      <div id="regionList" class="region-list"></div>
+    </div>
+
     <div class="legend">
       <span class="lbl">범례 (선택 시간 대비)</span>
       <div class="bar"><i style="background:hsl(120,65%,50%)"></i><i style="background:hsl(95,65%,50%)"></i><i style="background:hsl(70,65%,50%)"></i><i style="background:hsl(50,65%,50%)"></i></div>
       <div class="bar-lbl"><span>가까움</span><span>임계값</span></div>
       <div class="leg-row"><i class="sw" style="background:#1565c0"></i> 중심지역</div>
       <div class="leg-row"><i class="sw" style="background:#e8eaed"></i> 시간 초과</div>
-      <div class="leg-row"><i class="sw reg"></i> 규제지역(2026) 표시</div>
-      <label class="chk"><input type="checkbox" id="regChk" checked /> 규제지역 빗금 표시</label>
+      <div class="leg-row"><i class="sw reg"></i> 규제지역(기본 제외)</div>
     </div>
     <p class="foot">free-flow(OSRM) 기준 · 오후2시는 보정계수 적용 · 실제 ±오차 있음</p>
   </aside>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
 <script>
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

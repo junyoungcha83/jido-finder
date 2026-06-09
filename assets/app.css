@@ -53,3 +53,27 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .map{height:55vh}
   .panel{flex:1 1 auto;height:auto;border-left:0;border-top:1px solid var(--border)}
 }
+
+/* 규제 옵션 + 포함지역 목록/검색 */
+.reg-opt{margin:-2px 0 14px}
+.hint-inline{font-weight:400;color:var(--muted);font-size:.72rem}
+.results{margin-bottom:16px}
+#regionSearch{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:.88rem;margin:6px 0}
+.region-list{max-height:40vh;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:4px;background:#fafbfc}
+.rl-head{font-size:.74rem;color:var(--muted);padding:5px 6px;font-weight:700}
+.rl-empty{font-size:.8rem;color:var(--muted);padding:12px 6px;text-align:center}
+.rl-grp{margin:1px 0}
+.rl-grp>summary{cursor:pointer;font-size:.82rem;font-weight:700;padding:6px;border-radius:6px;list-style:none;display:flex;align-items:center}
+.rl-grp>summary::-webkit-details-marker{display:none}
+.rl-grp>summary:before{content:"▸";margin-right:6px;color:var(--muted);font-size:.7rem}
+.rl-grp[open]>summary:before{content:"▾"}
+.rl-cnt{font-weight:500;color:var(--muted);font-size:.72rem;margin-left:auto}
+.ritem{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:6px 8px;font-size:.82rem;cursor:pointer;color:var(--text)}
+.ritem:hover{background:#eef2f7}
+.ritem.sub{padding-left:20px;font-size:.8rem}
+.rl-sub{color:var(--muted);font-size:.72rem}
+.bd{font-size:.7rem;font-weight:700;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.bd.ok{background:#e6f4ea;color:#1a7a3a}
+.bd.no{background:#eceff1;color:#90a4ae}
+.bd.reg{background:#fdecea;color:#d62728}
+.muted{color:var(--muted);font-weight:400;font-size:.76rem}
