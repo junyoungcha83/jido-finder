@@ -1,5 +1,5 @@
 import json, os
-EMD="/Users/junyoungcha/realestate-workspace/mapo-40min-zone/skorea-submunicipalities-2018-geo.json"
+import _src; EMD=_src.src("emd")
 emd=json.load(open(EMD)); SIDO={"11":"서울","23":"인천","31":"경기"}
 dm=json.load(open("data/dong_matrix.json"))
 disp={d["code"]:d["sgg_disp"] for d in dm["dongs"]}

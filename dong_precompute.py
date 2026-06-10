@@ -1,6 +1,6 @@
 import json, urllib.request, time, math
 
-EMD="/Users/junyoungcha/realestate-workspace/mapo-40min-zone/skorea-submunicipalities-2018-geo.json"
+import _src; EMD=_src.src("emd")
 sgg=json.load(open("data/sgg_matrix.json"))
 centers=sgg["centers"]                      # 77 (index 공유)
 emd=json.load(open(EMD))

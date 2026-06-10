@@ -1,5 +1,5 @@
 import json
-SRC="/Users/junyoungcha/realestate-workspace/mapo-40min-zone/skorea-municipalities-2018-geo.json"
+import _src; SRC=_src.src("muni")
 muni=json.load(open(SRC))
 SIDO={"11":"서울","23":"인천","31":"경기"}
 REG_CITY={"과천시","광명시","의왕시","하남시"}
